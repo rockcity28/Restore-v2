@@ -3,7 +3,7 @@ import App from "../layout/App"
 import Catalog from "../../features/catalog/Catalog";
 import ProductDetails from "../../features/catalog/ProductDetails";
 import Aboutpage from "../../features/about/Aboutpage";
-import ContactPage from "../../features/catalog/contact/ContactPage";
+import ContactPage from "../../features/contact/ContactPage";
 import HomePage from "../../features/home/HomePage";
 
 export const router = createBrowserRouter([

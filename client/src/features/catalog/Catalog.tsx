@@ -2,21 +2,17 @@
 import { useEffect, useState } from "react";
 import type { Product } from "../../app/models/products";
 import ProductList from "./productList";
+import { useFetchProductsQuery } from "./catalogApi";
 
 
 export default function Catalog() {
-    const [products, setproducts] = useState<Product[]>([]);
+    const {data, isLoading} = useFetchProductsQuery();
 
-
-     useEffect(() => {
-    fetch("https://localhost:5001/api/products")
-      .then(response => response.json())
-      .then(data => setproducts(data))
-  }, [])
+    if(isLoading || !data) return <div>Loading...</div>
   
   return (
     <>
-      <ProductList products={products} />
+      <ProductList products={data} />
       
     </>
   )

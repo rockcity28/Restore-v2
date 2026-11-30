@@ -1,11 +1,13 @@
-import { useState } from "react"
 import { Box, Container, createTheme, CssBaseline, ThemeProvider } from "@mui/material";
 import Navbar from "./navbar";
 import { Outlet } from "react-router";
+import { useAppSelector } from "../store/store";
+
+
 
 
 function App() {
-const [darkMode, setDarkMode] = useState(false);
+const { darkMode } = useAppSelector(state => state.ui);
 const palleteType = darkMode ? 'dark' : 'light';
   const theme = createTheme({
     palette: {
@@ -16,9 +18,7 @@ const palleteType = darkMode ? 'dark' : 'light';
     }
   })
 
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-  }
+
 
  
 
@@ -26,7 +26,7 @@ const palleteType = darkMode ? 'dark' : 'light';
   return (
 <ThemeProvider theme={theme}>
     <CssBaseline />
-    <Navbar toggleDarkMode={toggleDarkMode} darkMode={darkMode} />
+    <Navbar/>
     <Box sx = {{minHeight: '100vh', background: darkMode 
     ? 'radial-gradient(circle, #1e3aBa, #111B27'
     : 'radial-gradient(circle, #baecf9, #f0f9ff)',
