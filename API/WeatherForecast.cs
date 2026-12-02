@@ -1,5 +1,6 @@
 namespace API;
 
+
 public class WeatherForecast
 {
     public DateOnly Date { get; set; }
