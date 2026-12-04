@@ -14,7 +14,7 @@ partial class StoreContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261126175308_InitialCreate";
+    public override string LastMigrationId => "20261202053849_BasketEntityAdded";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -56,6 +56,69 @@ partial class StoreContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("Products");
+            });
+
+        modelBuilder.Entity("Api.Entities.Basket", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("BasketId")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.ToTable("Baskets");
+            });
+
+        modelBuilder.Entity("Api.Entities.BasketItem", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("BasketId")
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("ProductId")
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("Quantity")
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("Id");
+
+                b.HasIndex("BasketId");
+
+                b.HasIndex("ProductId");
+
+                b.ToTable("BasketItems");
+            });
+
+        modelBuilder.Entity("Api.Entities.BasketItem", b =>
+            {
+                b.HasOne("Api.Entities.Basket", "Basket")
+                    .WithMany("Items")
+                    .HasForeignKey("BasketId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("API.Entities.Product", "Product")
+                    .WithMany()
+                    .HasForeignKey("ProductId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Basket");
+
+                b.Navigation("Product");
+            });
+
+        modelBuilder.Entity("Api.Entities.Basket", b =>
+            {
+                b.Navigation("Items");
             });
 #pragma warning restore 612, 618
     }

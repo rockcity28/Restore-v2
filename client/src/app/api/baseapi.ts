@@ -4,7 +4,8 @@ import { toast } from "react-toastify/unstyled";
 import { router } from "../routes/Routes";
 
 const customBaseQuery = fetchBaseQuery({
-    baseUrl: 'https://localhost:5001/api'
+    baseUrl: 'https://localhost:5001/api',
+    credentials: 'include'
 });
 
 type ErrorResponse = | string | { title: string} | {errors: string[]};
